@@ -1,0 +1,67 @@
+---
+// Unsplash placeholder images for the gallery
+const galleryImages = [
+  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&h=1200&fit=crop', alt: 'Couple moment', height: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=600&fit=crop', alt: 'Together', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800&h=1000&fit=crop', alt: 'Romantic walk', height: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&h=600&fit=crop', alt: 'Holding hands', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&h=800&fit=crop', alt: 'Love story', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&h=1200&fit=crop', alt: 'Embrace', height: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800&h=600&fit=crop', alt: 'Celebration', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&h=800&fit=crop', alt: 'Wedding details', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&h=1100&fit=crop', alt: 'Beautiful moment', height: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&h=600&fit=crop', alt: 'Joy', height: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=800&h=900&fit=crop', alt: 'Laughter', height: 'tall' },
+  { src: 'https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=800&h=600&fit=crop', alt: 'Forever', height: 'normal' },
+];
+---
+
+<section id="gallery" class="section-padding bg-gray-50">
+  <div class="container-wide">
+    <!-- Section Header -->
+    <div class="text-center mb-16 md:mb-24">
+      <p class="text-sm uppercase tracking-[0.3em] text-gray-500 mb-4">Captured Moments</p>
+      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl">Our Gallery</h2>
+      <div class="w-16 h-px bg-black mx-auto mt-6"></div>
+    </div>
+
+    <!-- Masonry Gallery Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+      {galleryImages.map((image, index) => (
+        <a
+          href={image.src.replace('w=800', 'w=1600').replace('h=600', 'h=1200').replace('h=800', 'h=1600').replace('h=900', 'h=1800').replace('h=1000', 'h=2000').replace('h=1100', 'h=2200').replace('h=1200', 'h=2400')}
+          class="gallery-item block group glightbox relative overflow-hidden"
+          data-gallery="gallery1"
+        >
+          <img
+            src={image.src}
+            alt={image.alt}
+            class="w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import GLightbox from 'glightbox';
+
+  const lightbox = GLightbox({
+    selector: '.glightbox',
+    touchNavigation: true,
+    loop: true,
+    openEffect: 'fade',
+    closeEffect: 'fade',
+    cssEfects: {
+      fade: { in: 'fadeIn', out: 'fadeOut' }
+    }
+  });
+</script>

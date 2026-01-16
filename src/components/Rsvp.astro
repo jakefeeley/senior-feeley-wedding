@@ -1,0 +1,76 @@
+---
+const email = 'jakeandlia2027@gmail.com';
+const subject = 'Wedding RSVP - [Your Name]';
+const body = `Dear Jacob & Lia,
+
+I would love to attend your wedding on 29th April 2027!
+
+Name(s): 
+Number of guests: 
+Dietary requirements: 
+Song request for the dance floor: 
+
+With love,
+[Your name]`;
+
+const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+
+<section id="rsvp" class="section-padding bg-black text-white">
+  <div class="container-narrow text-center">
+    <!-- Section Header -->
+    <div class="mb-12 md:mb-16">
+      <p class="text-sm uppercase tracking-[0.3em] text-gray-400 mb-4">Join Us</p>
+      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl text-white">RSVP</h2>
+      <div class="w-16 h-px bg-white mx-auto mt-6"></div>
+    </div>
+
+    <!-- Message -->
+    <div class="max-w-xl mx-auto mb-12">
+      <p class="text-gray-300 font-light text-lg leading-relaxed mb-6">
+        We would be honoured to have you celebrate our special day with us. Please let us know if you can make it by clicking the button below.
+      </p>
+      <p class="text-gray-400 font-light">
+        Kindly respond by <span class="text-white font-normal">1st March 2027</span>
+      </p>
+    </div>
+
+    <!-- RSVP Button -->
+    <a
+      href={mailtoLink}
+      class="inline-block bg-white text-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors duration-300 mb-12"
+    >
+      Send RSVP
+    </a>
+
+    <!-- Decorative -->
+    <div class="flex items-center justify-center gap-4 text-gray-500">
+      <div class="h-px w-12 bg-gray-700"></div>
+      <span class="font-heading text-2xl italic">J & L</span>
+      <div class="h-px w-12 bg-gray-700"></div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-16 pt-16 border-t border-gray-800 grid md:grid-cols-2 gap-8 text-left">
+      <div>
+        <h3 class="font-heading text-xl mb-3">Questions?</h3>
+        <p class="text-gray-400 font-light text-sm">
+          If you have any questions about the day, dietary requirements, or anything else, please don't hesitate to reach out to us directly.
+        </p>
+        <a
+          href={`mailto:${email}`}
+          class="inline-block text-white text-sm mt-4 border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
+        >
+          {email}
+        </a>
+      </div>
+
+      <div>
+        <h3 class="font-heading text-xl mb-3">Gift Registry</h3>
+        <p class="text-gray-400 font-light text-sm">
+          Your presence at our wedding is the greatest gift of all. However, if you wish to honour us with a gift, a contribution to our honeymoon fund would be greatly appreciated.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

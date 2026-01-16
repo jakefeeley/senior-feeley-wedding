@@ -1,0 +1,81 @@
+---
+// Unsplash placeholder images for the couple
+const jacobImage = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&crop=faces';
+const liaImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=800&fit=crop&crop=faces';
+const coupleImage = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=800&fit=crop';
+---
+
+<section id="our-story" class="section-padding bg-white">
+  <div class="container-narrow">
+    <!-- Section Header -->
+    <div class="text-center mb-16 md:mb-24">
+      <p class="text-sm uppercase tracking-[0.3em] text-gray-500 mb-4">Our Love Story</p>
+      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl">How It All Began</h2>
+      <div class="w-16 h-px bg-black mx-auto mt-6"></div>
+    </div>
+
+    <!-- Couple Introduction -->
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 mb-16 md:mb-24">
+      <!-- Jacob -->
+      <div class="text-center">
+        <div class="relative mb-6 overflow-hidden">
+          <img
+            src={jacobImage}
+            alt="Jacob Feeley"
+            class="w-48 h-64 md:w-64 md:h-80 object-cover mx-auto grayscale hover:grayscale-0 transition-all duration-500"
+          />
+          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+        </div>
+        <h3 class="font-heading text-2xl md:text-3xl mb-2">Jacob Feeley</h3>
+        <p class="text-sm uppercase tracking-[0.2em] text-gray-500 mb-4">The Groom</p>
+        <p class="text-gray-600 font-light leading-relaxed max-w-sm mx-auto">
+          A passionate soul with a heart full of love and dreams. Jacob knew from the moment he met Lia that his life would never be the same.
+        </p>
+      </div>
+
+      <!-- Lia -->
+      <div class="text-center">
+        <div class="relative mb-6 overflow-hidden">
+          <img
+            src={liaImage}
+            alt="Lia Senior"
+            class="w-48 h-64 md:w-64 md:h-80 object-cover mx-auto grayscale hover:grayscale-0 transition-all duration-500"
+          />
+          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+        </div>
+        <h3 class="font-heading text-2xl md:text-3xl mb-2">Lia Senior</h3>
+        <p class="text-sm uppercase tracking-[0.2em] text-gray-500 mb-4">The Bride</p>
+        <p class="text-gray-600 font-light leading-relaxed max-w-sm mx-auto">
+          With a radiant smile and an adventurous spirit, Lia brings joy to everyone around her. She found her forever in Jacob.
+        </p>
+      </div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="relative">
+      <div class="md:grid md:grid-cols-2 md:gap-12 items-center">
+        <div class="relative mb-8 md:mb-0">
+          <img
+            src={coupleImage}
+            alt="Jacob and Lia together"
+            class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500"
+          />
+          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+        </div>
+
+        <div class="text-center md:text-left">
+          <h3 class="font-heading text-3xl md:text-4xl mb-6 italic">Two Hearts, One Journey</h3>
+          <p class="text-gray-600 font-light leading-relaxed mb-6">
+            What started as a chance encounter blossomed into a love story neither of us expected. Through laughter and adventures, quiet moments and grand plans, we discovered in each other a partner for life.
+          </p>
+          <p class="text-gray-600 font-light leading-relaxed mb-6">
+            Jacob proposed on a perfect evening, and Lia said yes without hesitation. Now, we're counting down the days until we become the Senior-Feeleys.
+          </p>
+          <p class="font-heading text-xl italic text-gray-500">
+            "The best thing to hold onto in life is each other."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
