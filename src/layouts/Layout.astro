@@ -22,7 +22,82 @@ import '../styles/global.css';
 		<title>Jacob & Lia | 29.04.2027</title>
 	</head>
 	<body class="bg-white text-black font-body antialiased">
-		<slot />
+		<!-- Elegant Loading Overlay -->
+		<div class="loading-overlay" id="loader">
+			<div class="text-center">
+				<p class="font-heading text-4xl md:text-5xl font-light animate-pulse">J & L</p>
+			</div>
+		</div>
+
+		<div class="page-transition">
+			<slot />
+		</div>
+
+		<!-- Scroll Reveal & UX Enhancement Script -->
+		<script>
+			// Scroll reveal animation
+			const observerOptions = {
+				root: null,
+				rootMargin: '0px',
+				threshold: 0.1
+			};
+
+			const revealObserver = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('visible');
+					}
+				});
+			}, observerOptions);
+
+			// Observe all reveal elements
+			document.querySelectorAll('.reveal').forEach(el => {
+				revealObserver.observe(el);
+			});
+
+			// Smooth parallax effect on scroll
+			let ticking = false;
+			window.addEventListener('scroll', () => {
+				if (!ticking) {
+					window.requestAnimationFrame(() => {
+						const scrolled = window.pageYOffset;
+						document.querySelectorAll<HTMLElement>('.parallax-subtle').forEach(el => {
+							const speed = 0.05;
+							el.style.transform = `translateY(${scrolled * speed}px)`;
+						});
+						ticking = false;
+					});
+					ticking = true;
+				}
+			});
+
+			// Magnetic button effect
+			document.querySelectorAll<HTMLElement>('.magnetic').forEach(btn => {
+				btn.addEventListener('mousemove', (e: MouseEvent) => {
+					const rect = btn.getBoundingClientRect();
+					const x = e.clientX - rect.left - rect.width / 2;
+					const y = e.clientY - rect.top - rect.height / 2;
+					btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+				});
+
+				btn.addEventListener('mouseleave', () => {
+					btn.style.transform = 'translate(0, 0)';
+				});
+			});
+
+			// Hide loader when page is ready
+			window.addEventListener('load', () => {
+				const loader = document.getElementById('loader');
+				if (loader) {
+					setTimeout(() => {
+						loader.style.opacity = '0';
+						setTimeout(() => {
+							loader.style.display = 'none';
+						}, 600);
+					}, 300);
+				}
+			});
+		</script>
 	</body>
 </html>
 
@@ -32,5 +107,16 @@ import '../styles/global.css';
 		margin: 0;
 		width: 100%;
 		min-height: 100%;
+	}
+
+	.loading-overlay {
+		position: fixed;
+		inset: 0;
+		background: white;
+		z-index: 9999;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: opacity 0.6s ease-out;
 	}
 </style>

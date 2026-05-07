@@ -1,75 +1,102 @@
 ---
+import RsvpModal from './RsvpModal.astro';
 const email = 'jakeandlia2027@gmail.com';
-const subject = 'Wedding RSVP - [Your Name]';
-const body = `Dear Jacob & Lia,
-
-I would love to attend your wedding on 29th April 2027!
-
-Name(s): 
-Number of guests: 
-Dietary requirements: 
-Song request for the dance floor: 
-
-With love,
-[Your name]`;
-
-const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 ---
 
-<section id="rsvp" class="section-padding bg-black text-white">
-  <div class="container-narrow text-center">
-    <!-- Section Header -->
-    <div class="mb-12 md:mb-16">
-      <p class="text-sm uppercase tracking-[0.3em] text-gray-400 mb-4">Join Us</p>
-      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl text-white">RSVP</h2>
-      <div class="w-16 h-px bg-white mx-auto mt-6"></div>
-    </div>
-
-    <!-- Message -->
-    <div class="max-w-xl mx-auto mb-12">
-      <p class="text-gray-300 font-light text-lg leading-relaxed mb-6">
-        We would be honoured to have you celebrate our special day with us. Please let us know if you can make it by clicking the button below.
-      </p>
-      <p class="text-gray-400 font-light">
-        Kindly respond by <span class="text-white font-normal">1st March 2027</span>
-      </p>
-    </div>
-
-    <!-- RSVP Button -->
-    <a
-      href={mailtoLink}
-      class="inline-block bg-white text-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors duration-300 mb-12"
-    >
-      Send RSVP
-    </a>
-
-    <!-- Decorative -->
-    <div class="flex items-center justify-center gap-4 text-gray-500">
-      <div class="h-px w-12 bg-gray-700"></div>
-      <span class="font-heading text-2xl italic">J & L</span>
-      <div class="h-px w-12 bg-gray-700"></div>
-    </div>
-
-    <!-- Additional Info -->
-    <div class="mt-16 pt-16 border-t border-gray-800 grid md:grid-cols-2 gap-8 text-left">
-      <div>
-        <h3 class="font-heading text-xl mb-3">Questions?</h3>
-        <p class="text-gray-400 font-light text-sm">
-          If you have any questions about the day, dietary requirements, or anything else, please don't hesitate to reach out to us directly.
-        </p>
-        <a
-          href={`mailto:${email}`}
-          class="inline-block text-white text-sm mt-4 border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
-        >
-          {email}
-        </a>
+<section id="rsvp" class="bg-white relative overflow-hidden scroll-mt-24">
+  <!-- Editorial Header -->
+  <div class="py-20 md:py-32 px-6 md:px-12 border-t border-b border-black">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-gray-400 mb-6">Chapter Five</p>
+          <h2 class="font-heading text-6xl md:text-8xl lg:text-9xl font-light leading-[0.85] tracking-[-0.02em]">
+            RSVP
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <p class="font-heading text-2xl md:text-3xl italic text-gray-500">
+            Join the celebration
+          </p>
+        </div>
       </div>
+    </div>
+  </div>
 
-      <div>
-        <h3 class="font-heading text-xl mb-3">Gift Registry</h3>
-        <p class="text-gray-400 font-light text-sm">
-          Your presence at our wedding is the greatest gift of all. However, if you wish to honour us with a gift, a contribution to our honeymoon fund would be greatly appreciated.
-        </p>
+  <!-- Main RSVP Content -->
+  <div class="px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2">
+        <!-- Left - Large Typography -->
+        <div class="py-12 md:py-16 lg:py-20 pr-0 lg:pr-16 border-b lg:border-b-0 lg:border-r border-black flex items-center">
+          <div>
+            <p class="font-heading text-5xl md:text-6xl lg:text-7xl font-light leading-[0.9]">
+              We would be<br/>
+              <span class="italic">honoured</span> to <br/>
+              have you
+            </p>
+          </div>
+        </div>
+
+        <!-- Right - RSVP Form/CTA -->
+        <div class="py-12 md:py-16 lg:py-20 pl-0 lg:pl-16 flex items-center">
+          <div class="w-full">
+            <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-gray-400 mb-8">Respond</p>
+
+            <p class="text-lg md:text-xl font-light leading-relaxed text-gray-600 mb-8">
+              Please let us know if you can celebrate our special day with us by clicking below to send your response.
+            </p>
+
+            <p class="text-gray-500 font-light mb-12">
+              Kindly respond by <span class="text-black font-normal">1st March 2027</span>
+            </p>
+
+            <!-- RSVP Modal Button -->
+            <RsvpModal />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Info Grid -->
+  <div class="border-t border-black px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black">
+        <!-- Questions -->
+        <div class="py-12 md:py-16 pr-0 md:pr-12">
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-[9px] uppercase tracking-[0.5em] text-gray-400 bg-gray-100 px-3 py-1">01</span>
+            <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em]">Questions</p>
+          </div>
+          <p class="font-heading text-2xl md:text-3xl mb-4">Get in Touch</p>
+          <p class="text-gray-600 font-light leading-relaxed">
+            If you have any questions about the day, dietary requirements, accessibility needs, or anything else - please don't hesitate to reach out.
+          </p>
+        </div>
+
+        <!-- Gift Registry -->
+        <div class="py-12 md:py-16 pl-0 md:pl-12">
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-[9px] uppercase tracking-[0.5em] text-gray-400 bg-gray-100 px-3 py-1">02</span>
+            <p class="text-[10px] uppercase tracking-[0.5em]">Gifts</p>
+          </div>
+          <p class="font-heading text-2xl md:text-3xl mb-4">Registry</p>
+          <p class="text-gray-600 font-light leading-relaxed mb-6">
+            Your presence at our wedding is the greatest gift. However, if you wish to honour us, a contribution to our honeymoon fund would be greatly appreciated.
+          </p>
+          <a
+            href="https://settleup.starlingbank.com/lia-senior-jacob-feeley-af6b7c"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="magnetic inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] border border-black px-5 py-3 btn-elegant cursor-hover relative overflow-hidden"
+          >
+            <span class="relative z-10">Contribute</span>
+            <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>

@@ -1,0 +1,991 @@
+---
+const email = 'jakeandlia2027@gmail.com';
+---
+
+<!-- RSVP Modal - Full Screen -->
+<div id="rsvp-modal-overlay" class="fixed inset-0 z-[100] hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black" id="modal-backdrop"></div>
+
+  <!-- Modal Container - Full Screen -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="h-full w-full bg-white transform transition-transform duration-500 -translate-y-full" id="modal-content">
+
+      <div class="h-full flex flex-col lg:flex-row">
+
+        <!-- Left Side - Black Panel with Guests -->
+        <div class="hidden lg:flex lg:w-2/5 bg-black text-white flex-col h-full" id="left-panel">
+          <!-- Header -->
+          <div class="p-12 xl:p-16 border-b border-white/10">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-white/50 mb-4">Your Party</p>
+            <h2 class="font-heading text-5xl xl:text-6xl font-light leading-[0.9]">
+              Guest List
+            </h2>
+          </div>
+
+          <!-- Guest List -->
+          <div class="flex-1 overflow-y-auto p-8 xl:p-12" id="desktop-guests-container">
+            <!-- Empty State -->
+            <div id="desktop-empty-guests" class="h-full flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 border border-white/20 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-8 h-8 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <p class="text-white/40 text-sm mb-2">No guests added yet</p>
+              <p class="text-white/20 text-xs">Add yourself and your party</p>
+            </div>
+
+            <!-- Guest Cards Container -->
+            <div id="desktop-guest-cards" class="space-y-3 hidden"></div>
+          </div>
+
+          <!-- Footer -->
+          <div class="p-8 xl:p-12 border-t border-white/10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-4">
+                <span class="font-heading text-4xl font-light" id="guest-count">0</span>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-white/40">Guests</span>
+              </div>
+              <div class="h-px flex-1 mx-6 bg-white/10"></div>
+              <span class="font-heading text-2xl font-light">29.04.27</span>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.3em] text-white/30">
+              <a href={`mailto:${email}`} class="hover:text-white/60 transition-colors">{email}</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Side - Multi-step Form -->
+        <div class="flex-1 bg-white h-full overflow-hidden relative">
+
+          <!-- Step 1: Welcome Screen -->
+          <div class="h-full overflow-y-auto flex flex-col" id="step-welcome">
+            <div class="flex-1 flex flex-col items-center justify-center p-6 md:p-10 lg:p-16 text-center">
+              <!-- Close button -->
+              <button
+                id="modal-close-welcome"
+                class="absolute top-6 right-6 flex items-center gap-2 text-gray-400 hover:text-black transition-colors"
+              >
+                <span class="text-[10px] uppercase tracking-[0.3em] hidden md:inline">Close</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+
+              <div class="max-w-md">
+                <p class="text-[10px] uppercase tracking-[0.5em] text-gray-400 mb-6">You're Invited</p>
+                <h2 class="font-heading text-5xl md:text-6xl lg:text-7xl font-light leading-[0.9] mb-6">
+                  Welcome
+                </h2>
+                <p class="text-gray-500 font-light text-lg mb-4">
+                  We're so excited to celebrate with you on
+                </p>
+                <p class="font-heading text-3xl md:text-4xl font-light mb-8">
+                  29th April 2027
+                </p>
+
+                <div class="h-px w-16 bg-black mx-auto mb-8"></div>
+
+                <p class="text-[10px] uppercase tracking-[0.4em] text-gray-400 mb-6">
+                  Are you responding for yourself or a group?
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                  <button
+                    type="button"
+                    id="btn-just-me"
+                    class="border-2 border-black py-5 px-6 hover:bg-black hover:text-white transition-all duration-300 group"
+                  >
+                    <svg class="w-6 h-6 mx-auto mb-3 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <span class="text-[11px] uppercase tracking-[0.3em]">Just Me</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-group"
+                    class="border-2 border-black py-5 px-6 hover:bg-black hover:text-white transition-all duration-300 group"
+                  >
+                    <svg class="w-6 h-6 mx-auto mb-3 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span class="text-[11px] uppercase tracking-[0.3em]">My Group</span>
+                  </button>
+                </div>
+
+                <p class="text-gray-400 text-xs leading-relaxed">
+                  Please only add guests who are named on your invitation.<br/>
+                  Each guest will need to accept or decline individually.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Main Form -->
+          <div class="h-full overflow-y-auto p-6 md:p-10 lg:p-12 xl:p-16 hidden" id="step-form">
+            <!-- Header -->
+            <div class="flex items-start justify-between mb-10">
+              <div>
+                <button
+                  type="button"
+                  id="back-to-welcome"
+                  class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors mb-4"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                  <span class="text-[10px] uppercase tracking-[0.3em]">Back</span>
+                </button>
+                <p class="text-[10px] uppercase tracking-[0.5em] text-gray-400 mb-3" id="form-step-label">Your Details</p>
+                <h2 class="font-heading text-4xl md:text-5xl font-light" id="form-title">Your Response</h2>
+              </div>
+              <button
+                id="modal-close-form"
+                class="flex items-center gap-2 text-gray-400 hover:text-black transition-colors"
+              >
+                <span class="text-[10px] uppercase tracking-[0.3em] hidden md:inline">Close</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Form -->
+            <form id="rsvp-form" class="max-w-xl">
+              <!-- Single Guest Section (shown for Just Me) -->
+              <div id="single-guest-section" class="mb-10 hidden">
+                <div id="single-guest-display" class="hidden">
+                  <!-- Shows after guest is added -->
+                </div>
+                <div id="single-guest-prompt">
+                  <p class="text-gray-500 mb-6">Please confirm your details below.</p>
+                  <button
+                    type="button"
+                    id="add-single-guest-btn"
+                    class="w-full py-5 border-2 border-black text-black hover:bg-black hover:text-white transition-all duration-300 flex items-center justify-center gap-3"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <span class="text-[11px] uppercase tracking-[0.3em]">Enter Your Details</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Group Guests Section (shown for Group - mobile only since desktop has black panel) -->
+              <div id="group-guest-section" class="mb-10 hidden">
+                <div class="flex items-center justify-between mb-4">
+                  <p class="text-[10px] uppercase tracking-[0.4em] text-gray-400">Your Party</p>
+                  <button
+                    type="button"
+                    id="add-guest-btn"
+                    class="text-[10px] uppercase tracking-[0.3em] text-black hover:text-gray-500 transition-colors flex items-center gap-2"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Add Guest
+                  </button>
+                </div>
+
+                <!-- Mobile Guest Cards (hidden on desktop) -->
+                <div id="form-guests-container" class="space-y-4 mb-4 lg:hidden"></div>
+
+                <!-- Add Guest Button (for groups - mobile) -->
+                <button
+                  type="button"
+                  id="add-guest-btn-large"
+                  class="w-full py-4 border border-dashed border-gray-300 text-gray-500 hover:border-black hover:text-black transition-all duration-300 items-center justify-center gap-2 lg:hidden"
+                  style="display: none;"
+                >
+                  <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/>
+                  </svg>
+                  <span class="text-[11px] uppercase tracking-[0.3em]">Add Another Guest</span>
+                </button>
+
+                <!-- Desktop message -->
+                <p class="text-gray-400 text-xs mt-4 hidden lg:block">
+                  Add your guests using the panel on the left.
+                </p>
+
+                <!-- Mobile message -->
+                <p class="text-gray-400 text-xs mt-4 lg:hidden">
+                  Please only add guests who are named on your invitation.
+                </p>
+              </div>
+
+              <!-- Song Request -->
+              <div class="mb-8">
+                <label class="block text-[10px] uppercase tracking-[0.4em] text-gray-400 mb-3">Song Request (Optional)</label>
+                <input
+                  type="text"
+                  name="song_request"
+                  class="w-full px-4 py-3 border border-gray-200 focus:border-black focus:outline-none transition-colors text-sm"
+                  placeholder="What song gets you on the dance floor?"
+                >
+              </div>
+
+              <!-- Message -->
+              <div class="mb-10">
+                <label class="block text-[10px] uppercase tracking-[0.4em] text-gray-400 mb-3">Message for the Couple (Optional)</label>
+                <textarea
+                  name="message"
+                  rows="3"
+                  class="w-full px-4 py-3 border border-gray-200 focus:border-black focus:outline-none transition-colors text-sm resize-none"
+                  placeholder="Share your well wishes..."
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="w-full py-5 bg-black text-white text-[11px] uppercase tracking-[0.4em] hover:bg-gray-900 transition-colors duration-300 flex items-center justify-center gap-3"
+              >
+                <span>Send RSVP</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Footer -->
+            <div class="mt-10 text-center lg:text-left">
+              <p class="text-[10px] uppercase tracking-[0.3em] text-gray-400 mb-2">Questions?</p>
+              <a href={`mailto:${email}`} class="text-sm text-black hover:text-gray-600 transition-colors">
+                {email}
+              </a>
+            </div>
+          </div>
+
+          <!-- Guest Edit Panel - Slides over form -->
+          <div
+            id="guest-panel"
+            class="absolute inset-0 bg-white transform translate-x-full transition-transform duration-300 z-10 overflow-y-auto"
+          >
+            <!-- Panel Header -->
+            <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between z-10">
+              <button
+                id="back-to-form"
+                class="flex items-center gap-2 text-gray-500 hover:text-black transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="text-[10px] uppercase tracking-[0.3em]">Back</span>
+              </button>
+              <div class="text-right">
+                <p class="text-[10px] uppercase tracking-[0.4em] text-gray-400" id="panel-subtitle">Guest 1</p>
+                <h3 class="font-heading text-xl font-light" id="panel-title">Add Guest</h3>
+              </div>
+            </div>
+
+            <!-- Panel Content -->
+            <div class="p-6 md:p-10">
+              <input type="hidden" id="editing-guest-index" value="">
+
+              <div class="max-w-md mx-auto space-y-8">
+                <!-- Attendance for this guest -->
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-4" id="attending-question">Will you be attending?</p>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_attending" value="yes" class="peer sr-only" checked>
+                      <div class="border border-gray-200 py-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-[11px] uppercase tracking-[0.3em]">Attending</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_attending" value="no" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-[11px] uppercase tracking-[0.3em]">Not Attending</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-3">Full Name *</label>
+                  <input
+                    type="text"
+                    id="panel-guest-name"
+                    class="w-full px-4 py-4 border border-gray-200 focus:border-black focus:outline-none transition-colors text-lg"
+                    placeholder="Enter full name"
+                  >
+                </div>
+
+                <!-- Dietary (only shown if attending) -->
+                <div id="dietary-section">
+                  <label class="block text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-3">Dietary Requirements</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="none" class="peer sr-only" checked>
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">None</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="vegetarian" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">Vegetarian</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="vegan" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">Vegan</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="gluten-free" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">Gluten Free</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="dairy-free" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">Dairy Free</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="panel_dietary" value="other" class="peer sr-only">
+                      <div class="border border-gray-200 py-4 px-4 text-center transition-all duration-200 peer-checked:border-black peer-checked:bg-black peer-checked:text-white">
+                        <span class="text-sm">Other</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="panel-dietary-other" class="hidden">
+                  <label class="block text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-3">Please Specify</label>
+                  <input
+                    type="text"
+                    id="panel-dietary-other-input"
+                    class="w-full px-4 py-4 border border-gray-200 focus:border-black focus:outline-none transition-colors text-lg"
+                    placeholder="Enter dietary requirements"
+                  >
+                </div>
+
+                <!-- Panel Actions -->
+                <div class="pt-6 space-y-3">
+                  <button
+                    type="button"
+                    id="save-guest-btn"
+                    class="w-full py-5 bg-black text-white text-[11px] uppercase tracking-[0.4em] hover:bg-gray-900 transition-colors duration-300"
+                  >
+                    Save Guest
+                  </button>
+                  <button
+                    type="button"
+                    id="delete-guest-btn"
+                    class="w-full py-4 border border-red-200 text-red-500 text-[11px] uppercase tracking-[0.4em] hover:bg-red-50 transition-colors duration-300 hidden"
+                  >
+                    Remove Guest
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RSVP Modal Trigger Button -->
+<button
+  id="open-rsvp-modal"
+  class="magnetic group inline-flex items-center gap-6 border-2 border-black px-8 py-5 btn-elegant cursor-hover relative overflow-hidden"
+>
+  <span class="text-[11px] uppercase tracking-[0.4em] relative z-10">RSVP Now</span>
+  <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+  </svg>
+</button>
+
+<script define:vars={{ email }}>
+  // Guest data store
+  let guests = [];
+  let isGroupMode = false;
+  const maxGuests = 6;
+
+  // DOM Elements
+  const modal = document.getElementById('rsvp-modal-overlay');
+  const modalContent = document.getElementById('modal-content');
+  const backdrop = document.getElementById('modal-backdrop');
+  const openBtn = document.getElementById('open-rsvp-modal');
+  const form = document.getElementById('rsvp-form');
+
+  // Step elements
+  const stepWelcome = document.getElementById('step-welcome');
+  const stepForm = document.getElementById('step-form');
+  const btnJustMe = document.getElementById('btn-just-me');
+  const btnGroup = document.getElementById('btn-group');
+  const backToWelcome = document.getElementById('back-to-welcome');
+
+  // Close buttons
+  const closeWelcome = document.getElementById('modal-close-welcome');
+  const closeForm = document.getElementById('modal-close-form');
+
+  // Guest elements
+  const formGuestsContainer = document.getElementById('form-guests-container');
+  const addGuestBtn = document.getElementById('add-guest-btn');
+  const addGuestBtnLarge = document.getElementById('add-guest-btn-large');
+  const leftPanel = document.getElementById('left-panel');
+
+  // Single vs Group sections
+  const singleGuestSection = document.getElementById('single-guest-section');
+  const singleGuestDisplay = document.getElementById('single-guest-display');
+  const singleGuestPrompt = document.getElementById('single-guest-prompt');
+  const addSingleGuestBtn = document.getElementById('add-single-guest-btn');
+  const groupGuestSection = document.getElementById('group-guest-section');
+  const formStepLabel = document.getElementById('form-step-label');
+  const formTitle = document.getElementById('form-title');
+
+  // Desktop guest elements
+  const desktopGuestsContainer = document.getElementById('desktop-guest-cards');
+  const desktopEmptyGuests = document.getElementById('desktop-empty-guests');
+  const guestCountEl = document.getElementById('guest-count');
+
+  // Guest Panel Elements
+  const guestPanel = document.getElementById('guest-panel');
+  const backToFormBtn = document.getElementById('back-to-form');
+  const panelTitle = document.getElementById('panel-title');
+  const panelSubtitle = document.getElementById('panel-subtitle');
+  const panelGuestName = document.getElementById('panel-guest-name');
+  const panelDietaryOther = document.getElementById('panel-dietary-other');
+  const panelDietaryOtherInput = document.getElementById('panel-dietary-other-input');
+  const dietarySection = document.getElementById('dietary-section');
+  const editingGuestIndex = document.getElementById('editing-guest-index');
+  const saveGuestBtn = document.getElementById('save-guest-btn');
+  const deleteGuestBtn = document.getElementById('delete-guest-btn');
+  const attendingQuestion = document.getElementById('attending-question');
+
+  // Open Modal
+  function openModal() {
+    modal?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    // Reset to welcome step
+    showStep('welcome');
+    setTimeout(() => {
+      modalContent?.classList.remove('-translate-y-full');
+      modalContent?.classList.add('translate-y-0');
+    }, 10);
+  }
+
+  // Close Modal
+  function closeModal() {
+    closeGuestPanel();
+    modalContent?.classList.remove('translate-y-0');
+    modalContent?.classList.add('-translate-y-full');
+    setTimeout(() => {
+      modal?.classList.add('hidden');
+      document.body.style.overflow = '';
+      // Reset state
+      guests = [];
+      isGroupMode = false;
+      renderGuests();
+    }, 500);
+  }
+
+  // Show step
+  function showStep(step) {
+    if (step === 'welcome') {
+      stepWelcome?.classList.remove('hidden');
+      stepForm?.classList.add('hidden');
+      leftPanel?.classList.add('lg:hidden');
+      leftPanel?.classList.remove('lg:flex');
+    } else {
+      stepWelcome?.classList.add('hidden');
+      stepForm?.classList.remove('hidden');
+      // Only show left panel for group mode
+      if (isGroupMode) {
+        leftPanel?.classList.remove('lg:hidden');
+        leftPanel?.classList.add('lg:flex');
+      } else {
+        leftPanel?.classList.add('lg:hidden');
+        leftPanel?.classList.remove('lg:flex');
+      }
+    }
+  }
+
+  // Start as single guest
+  function startJustMe() {
+    isGroupMode = false;
+
+    // Update form labels for personal feel
+    if (formStepLabel) formStepLabel.textContent = 'Your Details';
+    if (formTitle) formTitle.textContent = 'Your Response';
+
+    // Show single guest section, hide group section
+    singleGuestSection?.classList.remove('hidden');
+    groupGuestSection?.classList.add('hidden');
+
+    // Hide black panel for single guest (keep it simple)
+    leftPanel?.classList.add('lg:hidden');
+    leftPanel?.classList.remove('lg:flex');
+
+    showStep('form');
+  }
+
+  // Start as group
+  function startGroup() {
+    isGroupMode = true;
+
+    // Update form labels for group
+    if (formStepLabel) formStepLabel.textContent = 'Your Party';
+    if (formTitle) formTitle.textContent = 'Group RSVP';
+
+    // Show group guest section, hide single section
+    singleGuestSection?.classList.add('hidden');
+    groupGuestSection?.classList.remove('hidden');
+
+    // Show add guest button for mobile
+    if (addGuestBtnLarge) addGuestBtnLarge.style.display = 'flex';
+
+    showStep('form');
+    // Open guest panel for first guest
+    openGuestPanel(-1);
+  }
+
+  // Open Guest Panel
+  function openGuestPanel(index = -1) {
+    const attendingYes = document.querySelector('input[name="panel_attending"][value="yes"]');
+    const attendingNo = document.querySelector('input[name="panel_attending"][value="no"]');
+
+    // Set the attending question based on mode
+    if (attendingQuestion) {
+      attendingQuestion.textContent = isGroupMode ? 'Will this guest be attending?' : 'Will you be attending?';
+    }
+
+    if (index >= 0 && guests[index]) {
+      // Editing existing guest
+      if (isGroupMode) {
+        panelSubtitle.textContent = `Guest ${index + 1}`;
+        panelTitle.textContent = 'Edit Guest';
+      } else {
+        panelSubtitle.textContent = 'Your Details';
+        panelTitle.textContent = 'Edit Response';
+      }
+      panelGuestName.value = guests[index].name;
+
+      // Set attending radio
+      if (guests[index].attending) {
+        attendingYes.checked = true;
+        dietarySection?.classList.remove('hidden');
+      } else {
+        attendingNo.checked = true;
+        dietarySection?.classList.add('hidden');
+      }
+
+      // Set dietary radio
+      const dietaryValue = guests[index].dietary;
+      const standardDietary = ['none', 'vegetarian', 'vegan', 'gluten-free', 'dairy-free'].includes(dietaryValue);
+      const radioValue = standardDietary ? dietaryValue : 'other';
+      const dietaryRadio = document.querySelector(`input[name="panel_dietary"][value="${radioValue}"]`);
+      if (dietaryRadio) dietaryRadio.checked = true;
+
+      if (!standardDietary || guests[index].dietaryOther) {
+        panelDietaryOther?.classList.remove('hidden');
+        panelDietaryOtherInput.value = guests[index].dietaryOther || guests[index].dietary;
+      } else {
+        panelDietaryOther?.classList.add('hidden');
+        panelDietaryOtherInput.value = '';
+      }
+
+      // Only show delete for groups with multiple guests
+      if (isGroupMode && guests.length > 1) {
+        deleteGuestBtn?.classList.remove('hidden');
+      } else {
+        deleteGuestBtn?.classList.add('hidden');
+      }
+      editingGuestIndex.value = index.toString();
+    } else {
+      // Adding new guest
+      if (isGroupMode) {
+        panelSubtitle.textContent = `Guest ${guests.length + 1}`;
+        panelTitle.textContent = 'Add Guest';
+      } else {
+        panelSubtitle.textContent = 'Your Details';
+        panelTitle.textContent = 'Your Response';
+      }
+      panelGuestName.value = '';
+      panelDietaryOtherInput.value = '';
+      panelDietaryOther?.classList.add('hidden');
+      dietarySection?.classList.remove('hidden');
+
+      attendingYes.checked = true;
+      const noneRadio = document.querySelector('input[name="panel_dietary"][value="none"]');
+      if (noneRadio) noneRadio.checked = true;
+
+      deleteGuestBtn?.classList.add('hidden');
+      editingGuestIndex.value = '-1';
+    }
+
+    guestPanel?.classList.remove('translate-x-full');
+    guestPanel?.classList.add('translate-x-0');
+
+    // Focus name input
+    setTimeout(() => panelGuestName?.focus(), 300);
+  }
+
+  // Close Guest Panel
+  function closeGuestPanel() {
+    guestPanel?.classList.remove('translate-x-0');
+    guestPanel?.classList.add('translate-x-full');
+  }
+
+  // Save Guest
+  function saveGuest() {
+    const name = panelGuestName?.value.trim();
+    if (!name) {
+      panelGuestName?.focus();
+      return;
+    }
+
+    const attendingRadio = document.querySelector('input[name="panel_attending"]:checked');
+    const attending = attendingRadio?.value === 'yes';
+
+    const dietaryRadio = document.querySelector('input[name="panel_dietary"]:checked');
+    const dietary = attending ? (dietaryRadio?.value || 'none') : 'none';
+    const dietaryOther = dietary === 'other' ? panelDietaryOtherInput?.value.trim() : '';
+
+    const index = parseInt(editingGuestIndex?.value || '-1');
+
+    if (index >= 0) {
+      // Update existing guest
+      guests[index] = { name, attending, dietary, dietaryOther };
+    } else {
+      // Add new guest
+      if (guests.length >= maxGuests) {
+        alert('Maximum 6 guests allowed.');
+        return;
+      }
+      guests.push({ name, attending, dietary, dietaryOther });
+    }
+
+    renderGuests();
+    closeGuestPanel();
+  }
+
+  // Delete Guest
+  function deleteGuest() {
+    const index = parseInt(editingGuestIndex?.value || '-1');
+    if (index >= 0) {
+      guests.splice(index, 1);
+      renderGuests();
+      closeGuestPanel();
+    }
+  }
+
+  // Render Guest Cards
+  function renderGuests() {
+    // Update guest count
+    const attendingCount = guests.filter(g => g.attending).length;
+    if (guestCountEl) guestCountEl.textContent = attendingCount.toString();
+
+    // Single guest mode rendering
+    if (!isGroupMode && singleGuestDisplay && singleGuestPrompt) {
+      if (guests.length > 0) {
+        const guest = guests[0];
+        const dietaryDisplay = !guest.attending ? 'Not attending' :
+                              guest.dietary === 'none' ? 'No dietary requirements' :
+                              guest.dietary === 'other' ? (guest.dietaryOther || 'Other') :
+                              guest.dietary.charAt(0).toUpperCase() + guest.dietary.slice(1).replace('-', ' ');
+
+        singleGuestPrompt.classList.add('hidden');
+        singleGuestDisplay.classList.remove('hidden');
+        singleGuestDisplay.innerHTML = `
+          <div class="border-2 ${guest.attending ? 'border-black' : 'border-gray-200'} p-6 cursor-pointer hover:bg-gray-50 transition-colors" id="single-guest-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-heading text-xl">
+                  ${guest.name.charAt(0).toUpperCase()}
+                </div>
+                <div>
+                  <p class="font-medium text-lg">${guest.name}</p>
+                  <p class="text-[10px] uppercase tracking-[0.3em] ${guest.attending ? 'text-green-600' : 'text-gray-400'}">
+                    ${guest.attending ? 'Attending' : 'Not Attending'}
+                  </p>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </div>
+            ${guest.attending ? `<p class="text-gray-500 text-sm">${dietaryDisplay}</p>` : ''}
+            <p class="text-[10px] uppercase tracking-[0.3em] text-gray-400 mt-4">Tap to edit your details</p>
+          </div>
+        `;
+
+        // Add click listener to edit
+        document.getElementById('single-guest-card')?.addEventListener('click', () => openGuestPanel(0));
+      } else {
+        singleGuestPrompt.classList.remove('hidden');
+        singleGuestDisplay.classList.add('hidden');
+      }
+    }
+
+    // Group mode - Form guests container (mobile only)
+    if (isGroupMode && formGuestsContainer) {
+      formGuestsContainer.innerHTML = '';
+
+      guests.forEach((guest, index) => {
+        const dietaryDisplay = !guest.attending ? 'Not attending' :
+                              guest.dietary === 'none' ? 'No dietary requirements' :
+                              guest.dietary === 'other' ? (guest.dietaryOther || 'Other') :
+                              guest.dietary.charAt(0).toUpperCase() + guest.dietary.slice(1).replace('-', ' ');
+
+        const card = document.createElement('div');
+        card.className = `guest-card border p-4 flex items-center justify-between cursor-pointer transition-colors ${guest.attending ? 'border-gray-200 bg-white hover:bg-gray-50' : 'border-gray-100 bg-gray-50'}`;
+        card.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="font-medium text-sm truncate ${!guest.attending ? 'text-gray-400' : ''}">${guest.name}</p>
+              ${guest.attending 
+                ? '<span class="text-[8px] uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5">Attending</span>' 
+                : '<span class="text-[8px] uppercase tracking-wider bg-gray-200 text-gray-500 px-2 py-0.5">Declined</span>'}
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.3em] text-gray-400 mt-1">${dietaryDisplay}</p>
+          </div>
+          <div class="flex items-center gap-2 ml-4">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openGuestPanel(index));
+        formGuestsContainer.appendChild(card);
+      });
+    }
+
+    // Desktop rendering
+    if (desktopGuestsContainer) {
+      desktopGuestsContainer.innerHTML = '';
+
+      if (guests.length === 0) {
+        desktopEmptyGuests?.classList.remove('hidden');
+        desktopGuestsContainer.classList.add('hidden');
+      } else {
+        desktopEmptyGuests?.classList.add('hidden');
+        desktopGuestsContainer.classList.remove('hidden');
+
+        guests.forEach((guest, index) => {
+          const card = document.createElement('div');
+          card.className = `guest-card border p-4 flex items-center justify-between cursor-pointer transition-colors ${guest.attending ? 'bg-white/5 border-white/10 hover:bg-white/10' : 'bg-white/5 border-white/5'}`;
+          card.innerHTML = `
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="font-medium text-sm truncate ${guest.attending ? 'text-white' : 'text-white/40'}">${guest.name}</p>
+                ${guest.attending 
+                  ? '<span class="text-[8px] uppercase tracking-wider bg-white/20 text-white/80 px-2 py-0.5">Yes</span>' 
+                  : '<span class="text-[8px] uppercase tracking-wider bg-white/10 text-white/40 px-2 py-0.5">No</span>'}
+              </div>
+            </div>
+            <span class="text-[9px] uppercase tracking-[0.3em] text-white/20">${String(index + 1).padStart(2, '0')}</span>
+          `;
+
+          card.addEventListener('click', () => openGuestPanel(index));
+          desktopGuestsContainer.appendChild(card);
+        });
+      }
+    }
+
+    // Update hidden form fields
+    updateFormFields();
+  }
+
+  // Update hidden form fields for submission
+  function updateFormFields() {
+    // Remove existing hidden guest fields
+    document.querySelectorAll('input[name^="guest_"]').forEach(el => el.remove());
+
+    // Add new hidden fields
+    guests.forEach((guest, index) => {
+      const nameField = document.createElement('input');
+      nameField.type = 'hidden';
+      nameField.name = `guest_name_${index + 1}`;
+      nameField.value = guest.name;
+      form?.appendChild(nameField);
+
+      const attendingField = document.createElement('input');
+      attendingField.type = 'hidden';
+      attendingField.name = `guest_attending_${index + 1}`;
+      attendingField.value = guest.attending ? 'yes' : 'no';
+      form?.appendChild(attendingField);
+
+      const dietaryField = document.createElement('input');
+      dietaryField.type = 'hidden';
+      dietaryField.name = `guest_dietary_${index + 1}`;
+      dietaryField.value = guest.dietary === 'other' ? guest.dietaryOther : guest.dietary;
+      form?.appendChild(dietaryField);
+    });
+  }
+
+  // Event Listeners
+  openBtn?.addEventListener('click', openModal);
+  closeWelcome?.addEventListener('click', closeModal);
+  closeForm?.addEventListener('click', closeModal);
+
+  btnJustMe?.addEventListener('click', startJustMe);
+  btnGroup?.addEventListener('click', startGroup);
+  backToWelcome?.addEventListener('click', () => {
+    guests = [];
+    renderGuests();
+    showStep('welcome');
+  });
+
+  backToFormBtn?.addEventListener('click', closeGuestPanel);
+  addGuestBtn?.addEventListener('click', () => openGuestPanel(-1));
+  addGuestBtnLarge?.addEventListener('click', () => openGuestPanel(-1));
+  addSingleGuestBtn?.addEventListener('click', () => openGuestPanel(-1));
+  saveGuestBtn?.addEventListener('click', saveGuest);
+  deleteGuestBtn?.addEventListener('click', deleteGuest);
+
+  // Attending toggle - show/hide dietary
+  document.querySelectorAll('input[name="panel_attending"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'yes') {
+        dietarySection?.classList.remove('hidden');
+      } else {
+        dietarySection?.classList.add('hidden');
+      }
+    });
+  });
+
+  // Dietary "other" toggle
+  document.querySelectorAll('input[name="panel_dietary"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'other') {
+        panelDietaryOther?.classList.remove('hidden');
+        panelDietaryOtherInput?.focus();
+      } else {
+        panelDietaryOther?.classList.add('hidden');
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!guestPanel?.classList.contains('translate-x-full')) {
+        closeGuestPanel();
+      } else if (!modal?.classList.contains('hidden')) {
+        closeModal();
+      }
+    }
+  });
+
+  // Form Submit
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (guests.length === 0) {
+      alert('Please add at least one guest.');
+      return;
+    }
+
+    const formData = new FormData(form);
+    const attendingGuests = guests.filter(g => g.attending);
+    const decliningGuests = guests.filter(g => !g.attending);
+
+    // Build email body
+    let body = `Dear Jake & Lia,\n\n`;
+
+    if (attendingGuests.length > 0) {
+      body += `We are delighted to accept your invitation to celebrate your wedding on 29th April 2027!\n\n`;
+      body += `ATTENDING (${attendingGuests.length}):\n`;
+      body += `${'─'.repeat(30)}\n`;
+
+      attendingGuests.forEach((guest, index) => {
+        const dietary = guest.dietary === 'none' ? 'No requirements' :
+                       guest.dietary === 'other' ? guest.dietaryOther :
+                       guest.dietary;
+        body += `\n${index + 1}. ${guest.name}\n`;
+        body += `   Dietary: ${dietary}\n`;
+      });
+    }
+
+    if (decliningGuests.length > 0) {
+      body += `\n\nUNABLE TO ATTEND (${decliningGuests.length}):\n`;
+      body += `${'─'.repeat(30)}\n`;
+      decliningGuests.forEach((guest, index) => {
+        body += `\n${index + 1}. ${guest.name}\n`;
+      });
+    }
+
+    if (attendingGuests.length === 0 && decliningGuests.length > 0) {
+      body = `Dear Jake & Lia,\n\n`;
+      body += `We regret that we are unable to attend your wedding on 29th April 2027.\n\n`;
+      body += `With regrets:\n`;
+      decliningGuests.forEach((guest) => {
+        body += `- ${guest.name}\n`;
+      });
+    }
+
+    const songRequest = formData.get('song_request');
+    if (songRequest) {
+      body += `\n${'─'.repeat(30)}\nSONG REQUEST:\n${songRequest}\n`;
+    }
+
+    const message = formData.get('message');
+    if (message) {
+      body += `\n${'─'.repeat(30)}\nMESSAGE:\n${message}\n`;
+    }
+
+    body += `\n${'─'.repeat(30)}\nWith love!`;
+
+    // Create mailto link
+    const guestName = guests.length > 0 ? guests[0].name : 'Guest';
+    const subject = encodeURIComponent(`Wedding RSVP - ${guestName}${guests.length > 1 ? ' + ' + (guests.length - 1) : ''}`);
+    const mailtoLink = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+    // Open email client
+    window.location.href = mailtoLink;
+
+    // Close modal after a short delay
+    setTimeout(closeModal, 500);
+  });
+</script>
+
+<style>
+  /* Modal transitions */
+  #modal-content {
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  #guest-panel {
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Ensure modal is above everything */
+  #rsvp-modal-overlay {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Form input focus states */
+  input:focus, select:focus, textarea:focus {
+    box-shadow: none;
+  }
+
+  /* Guest card animation */
+  .guest-card {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+

@@ -1,79 +1,89 @@
 ---
-// Unsplash placeholder images for the couple
-const jacobImage = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&crop=faces';
-const liaImage = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=800&fit=crop&crop=faces';
-const coupleImage = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=800&fit=crop';
+import coupleImage from '../images/our-story.png';
 ---
 
-<section id="our-story" class="section-padding bg-white">
-  <div class="container-narrow">
-    <!-- Section Header -->
-    <div class="text-center mb-16 md:mb-24">
-      <p class="text-sm uppercase tracking-[0.3em] text-gray-500 mb-4">Our Love Story</p>
-      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl">How It All Began</h2>
-      <div class="w-16 h-px bg-black mx-auto mt-6"></div>
-    </div>
-
-    <!-- Couple Introduction -->
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16 mb-16 md:mb-24">
-      <!-- Jacob -->
-      <div class="text-center">
-        <div class="relative mb-6 overflow-hidden">
-          <img
-            src={jacobImage}
-            alt="Jacob Feeley"
-            class="w-48 h-64 md:w-64 md:h-80 object-cover mx-auto grayscale hover:grayscale-0 transition-all duration-500"
-          />
-          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+<section id="our-story" class="bg-white overflow-hidden scroll-mt-24">
+  <!-- Editorial Header -->
+  <div class="py-20 md:py-32 px-6 md:px-12 border-b border-black">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-gray-400 mb-6">Chapter One</p>
+          <h2 class="font-heading text-6xl md:text-8xl lg:text-9xl font-light leading-[0.85] tracking-[-0.02em]">
+            OUR<br/>STORY
+          </h2>
         </div>
-        <h3 class="font-heading text-2xl md:text-3xl mb-2">Jacob Feeley</h3>
-        <p class="text-sm uppercase tracking-[0.2em] text-gray-500 mb-4">The Groom</p>
-        <p class="text-gray-600 font-light leading-relaxed max-w-sm mx-auto">
-          A passionate soul with a heart full of love and dreams. Jacob knew from the moment he met Lia that his life would never be the same.
-        </p>
-      </div>
-
-      <!-- Lia -->
-      <div class="text-center">
-        <div class="relative mb-6 overflow-hidden">
-          <img
-            src={liaImage}
-            alt="Lia Senior"
-            class="w-48 h-64 md:w-64 md:h-80 object-cover mx-auto grayscale hover:grayscale-0 transition-all duration-500"
-          />
-          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+        <div class="lg:col-span-4 lg:text-right">
+          <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-gray-400">
+            A love story in the making
+          </p>
         </div>
-        <h3 class="font-heading text-2xl md:text-3xl mb-2">Lia Senior</h3>
-        <p class="text-sm uppercase tracking-[0.2em] text-gray-500 mb-4">The Bride</p>
-        <p class="text-gray-600 font-light leading-relaxed max-w-sm mx-auto">
-          With a radiant smile and an adventurous spirit, Lia brings joy to everyone around her. She found her forever in Jacob.
-        </p>
       </div>
     </div>
+  </div>
 
-    <!-- Our Story -->
-    <div class="relative">
-      <div class="md:grid md:grid-cols-2 md:gap-12 items-center">
-        <div class="relative mb-8 md:mb-0">
-          <img
-            src={coupleImage}
-            alt="Jacob and Lia together"
-            class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500"
-          />
-          <div class="absolute inset-0 border border-black/10 pointer-events-none"></div>
+  <!-- Full Width Couple Image -->
+  <div class="relative group img-zoom cursor-hover">
+    <div>
+      <div class="aspect-[16/10] md:aspect-[21/9] overflow-hidden relative">
+        <img
+          src={coupleImage.src}
+          alt="Jake and Lia"
+          class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000"
+        />
+        <!-- Elegant dark overlay on hover -->
+        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-700"></div>
+        <!-- Overlay Text -->
+        <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 max-w-7xl mx-auto">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.5em] text-white/60 mb-2 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">The Couple</p>
+              <h3 class="font-heading text-4xl md:text-6xl lg:text-7xl text-white font-light">
+                Jake <span class="italic text-white/60">&</span> Lia
+              </h3>
+            </div>
+            <p class="text-[9px] md:text-[12px] uppercase tracking-[0.5em] text-white/60 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+              Together since the beginning
+            </p>
+          </div>
+        </div>
+        <!-- Corner Label -->
+        <div class="absolute top-8 left-8 transform -translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+          <p class="text-[9px] uppercase tracking-[0.5em] text-white/80 bg-black px-3 py-1">01</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Story Section -->
+  <div class="border-t border-black px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12">
+        <!-- Large Quote -->
+        <div class="lg:col-span-5 py-12 md:py-16 lg:py-20 pr-0 lg:pr-16 border-b lg:border-b-0 lg:border-r border-black flex items-center">
+          <div>
+            <span class="font-heading text-8xl md:text-9xl text-gray-200 leading-none block mb-4">"</span>
+            <p class="font-heading text-3xl md:text-4xl lg:text-5xl italic leading-tight -mt-16">
+              Two hearts,<br/>one journey
+            </p>
+          </div>
         </div>
 
-        <div class="text-center md:text-left">
-          <h3 class="font-heading text-3xl md:text-4xl mb-6 italic">Two Hearts, One Journey</h3>
-          <p class="text-gray-600 font-light leading-relaxed mb-6">
-            What started as a chance encounter blossomed into a love story neither of us expected. Through laughter and adventures, quiet moments and grand plans, we discovered in each other a partner for life.
-          </p>
-          <p class="text-gray-600 font-light leading-relaxed mb-6">
-            Jacob proposed on a perfect evening, and Lia said yes without hesitation. Now, we're counting down the days until we become the Senior-Feeleys.
-          </p>
-          <p class="font-heading text-xl italic text-gray-500">
-            "The best thing to hold onto in life is each other."
-          </p>
+        <!-- Story Text -->
+        <div class="lg:col-span-7 py-12 md:py-16 lg:py-20 pl-0 lg:pl-16 flex items-center">
+          <div class="max-w-xl">
+            <p class="text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-gray-400 mb-8">The Beginning</p>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-gray-600 mb-6">
+              What started as a chance encounter blossomed into a love story neither of us expected. Through laughter and adventures, quiet moments and grand plans, we discovered in each other a partner for life.
+            </p>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-gray-600 mb-8">
+              Jake proposed on a perfect evening in paris, and Lia said yes without hesitation. Now, we're counting down the days until we become the Senior-Feeleys.
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="h-px w-12 bg-black"></div>
+              <p class="text-[10px] uppercase tracking-[0.5em]">Est. 2027</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
