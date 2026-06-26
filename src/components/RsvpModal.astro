@@ -487,7 +487,15 @@ const email = 'jakeandlia2027@gmail.com';
       // Reset state
       guests = [];
       isGroupMode = false;
+      // Clear all form inputs (song request, message, hidden guest fields)
+      form?.reset();
       renderGuests();
+      // Reset section visibility back to defaults
+      singleGuestSection?.classList.add('hidden');
+      groupGuestSection?.classList.add('hidden');
+      singleGuestDisplay?.classList.add('hidden');
+      singleGuestPrompt?.classList.remove('hidden');
+      showStep('welcome');
     }, 500);
   }
 
@@ -880,8 +888,11 @@ const email = 'jakeandlia2027@gmail.com';
     }
   });
 
+  // Webhook endpoint for RSVP submissions
+  const RSVP_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/6498110/42zijyf/';
+
   // Form Submit
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     if (guests.length === 0) {
@@ -889,66 +900,54 @@ const email = 'jakeandlia2027@gmail.com';
       return;
     }
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn?.querySelector('span');
+    const originalLabel = submitLabel?.textContent;
+
     const formData = new FormData(form);
     const attendingGuests = guests.filter(g => g.attending);
-    const decliningGuests = guests.filter(g => !g.attending);
 
-    // Build email body
-    let body = `Dear Jake & Lia,\n\n`;
+    // Build JSON payload
+    const payload = {
+      type: isGroupMode ? 'group' : 'individual',
+      submittedAt: new Date().toISOString(),
+      attendingCount: attendingGuests.length,
+      guestCount: guests.length,
+      songRequest: (formData.get('song_request') || '').toString().trim(),
+      message: (formData.get('message') || '').toString().trim(),
+      guests: guests.map((guest) => ({
+        name: guest.name,
+        attending: guest.attending,
+        dietary: guest.dietary === 'other' ? 'other' : guest.dietary,
+        dietaryOther: guest.dietary === 'other' ? (guest.dietaryOther || '') : '',
+      })),
+    };
 
-    if (attendingGuests.length > 0) {
-      body += `We are delighted to accept your invitation to celebrate your wedding on 29th April 2027!\n\n`;
-      body += `ATTENDING (${attendingGuests.length}):\n`;
-      body += `${'─'.repeat(30)}\n`;
+    // Loading state
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
 
-      attendingGuests.forEach((guest, index) => {
-        const dietary = guest.dietary === 'none' ? 'No requirements' :
-                       guest.dietary === 'other' ? guest.dietaryOther :
-                       guest.dietary;
-        body += `\n${index + 1}. ${guest.name}\n`;
-        body += `   Dietary: ${dietary}\n`;
+    try {
+      // Zapier catch hooks parse a JSON body regardless of content-type.
+      // Using text/plain keeps it a "simple" CORS request (no preflight).
+      await fetch(RSVP_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
       });
+
+      if (submitLabel) submitLabel.textContent = 'Thank You!';
+      setTimeout(() => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = originalLabel;
+        closeModal();
+      }, 1200);
+    } catch (err) {
+      console.error('RSVP submission failed', err);
+      alert('Sorry, something went wrong sending your RSVP. Please try again, or email us at ' + email + '.');
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = originalLabel;
     }
-
-    if (decliningGuests.length > 0) {
-      body += `\n\nUNABLE TO ATTEND (${decliningGuests.length}):\n`;
-      body += `${'─'.repeat(30)}\n`;
-      decliningGuests.forEach((guest, index) => {
-        body += `\n${index + 1}. ${guest.name}\n`;
-      });
-    }
-
-    if (attendingGuests.length === 0 && decliningGuests.length > 0) {
-      body = `Dear Jake & Lia,\n\n`;
-      body += `We regret that we are unable to attend your wedding on 29th April 2027.\n\n`;
-      body += `With regrets:\n`;
-      decliningGuests.forEach((guest) => {
-        body += `- ${guest.name}\n`;
-      });
-    }
-
-    const songRequest = formData.get('song_request');
-    if (songRequest) {
-      body += `\n${'─'.repeat(30)}\nSONG REQUEST:\n${songRequest}\n`;
-    }
-
-    const message = formData.get('message');
-    if (message) {
-      body += `\n${'─'.repeat(30)}\nMESSAGE:\n${message}\n`;
-    }
-
-    body += `\n${'─'.repeat(30)}\nWith love!`;
-
-    // Create mailto link
-    const guestName = guests.length > 0 ? guests[0].name : 'Guest';
-    const subject = encodeURIComponent(`Wedding RSVP - ${guestName}${guests.length > 1 ? ' + ' + (guests.length - 1) : ''}`);
-    const mailtoLink = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-
-    // Open email client
-    window.location.href = mailtoLink;
-
-    // Close modal after a short delay
-    setTimeout(closeModal, 500);
   });
 </script>
 
